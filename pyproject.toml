@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "fablexastraxcarbon"
+version = "1.0.0"
+description = "Zero-dependency 3-way asymmetric AI Model Council (Carbon + Astra + Fable) for plan hardening, parallel adversarial review, and fresh cross-provider diff inspection."
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.10"
+authors = [
+  {name = "Digital Mavericks", email = "oss@aioperatorhq.com"}
+]
+dependencies = []
+
+[project.scripts]
+fablexastraxcarbon = "scripts.council:main"
+
+[tool.setuptools]
+packages = ["scripts"]
