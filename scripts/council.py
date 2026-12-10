@@ -1381,10 +1381,12 @@ def build_prompt(
 ) -> tuple[str, bool]:
     if mode != "build":
         tool_guidance = (
-            "BACKEND TOOL NOTE (agy headless sandbox): Terminal/Bash commands (run_command) are auto-denied in headless mode "
-            "and abort your turn; use ONLY built-in read_file, grep_search, find_by_name, and list_dir tools.\n"
+            "BACKEND TOOL NOTE (agy headless sandbox): Terminal/Bash commands (run_command) and ANY file-read/list/grep call "
+            "targeting a path OUTSIDE the current repository workspace root are auto-denied in headless mode and immediately abort your turn. "
+            "Use ONLY built-in read_file, grep_search, find_by_name, and list_dir tools, and ONLY pass relative paths (or exact paths inside WORKSPACE FILE INDEX). "
+            "If the plan references external paths outside this repository, NEVER attempt to open them -- note them in 'limitations' instead.\n"
             if backend == "agy" else
-            "SANDBOX NOTE: You run in a read-only sandbox; read repository files directly using your available read-only tools.\n"
+            "SANDBOX NOTE: You run in a read-only sandbox; read repository files directly inside the target repository root only, and note external paths in 'limitations'.\n"
         )
         header = (
             f"You are council seat '{seat}' conducting an independent adversarial {mode}. "
