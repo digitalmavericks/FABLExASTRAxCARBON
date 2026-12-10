@@ -11,7 +11,8 @@
    - Review/Inspect flags: `--output-format json --json-schema <schema.json> --mode plan --sandbox --disable-slash-commands -p <prompt>`
    - Build flags: `--output-format json --mode accept-edits --disable-slash-commands -p <prompt>`
 2. **`gemini` CLI** (if `agy` is absent and `gemini` is on `PATH`):
-   - Review/Inspect flags: `--output-format json --sandbox -p <prompt>`
+   - Review/Inspect flags: `--output-format json --sandbox --approval-mode plan --include-directories <seat_dir> -p <prompt>`
+   - Build flags: `--output-format json --approval-mode auto_edit -p <prompt>`
 3. **`GEMINI_API_KEY` stdlib REST** (if neither CLI is installed and `GEMINI_API_KEY` is set):
    - Endpoint: `https://generativelanguage.googleapis.com/v1beta/models/<model>:generateContent` via `x-goog-api-key` header (default model `gemini-2.5-pro`, configurable via `--carbon-model` / `FAC_CARBON_MODEL`).
 

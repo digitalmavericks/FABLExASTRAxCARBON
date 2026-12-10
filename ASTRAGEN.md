@@ -1,9 +1,9 @@
-# ASTRAGEN — One-Paste Bootstrap for Claude Code, Codex, or Antigravity
+# ASTRAGEN+ - 1-Paste Bootstrap for FABLExASTRAxCARBON
 
-Copy the single prompt block below and paste it directly into **Claude Code**, **OpenAI Codex**, or **Google Antigravity** (`agy`). Your agent will install the skill, verify your bound seats with `doctor`, create a sample `PLAN.md` if your current folder does not already have one, and execute a live 3-seat parallel council review in one turn with zero manual edits.
+Copy the single `ASTRAGEN+` prompt block below and paste it directly into **Claude Code**, **OpenAI Codex**, or **Google Antigravity** (`agy`). Your agent will clone `FABLExASTRAxCARBON`, verify your bound seats with `doctor`, create a sample `PLAN.md` if your current folder does not already have one, and execute a live 3-seat parallel council review in one turn with zero manual edits.
 
 ```text
-Install and verify FABLExASTRAxCARBON (the zero-dependency 3-way Carbon + Astra + Fable Model Council) and run a live 3-seat plan review right now without asking me to edit config files:
+ASTRAGEN+ Bootstrap: Install and verify FABLExASTRAxCARBON (the zero-dependency 3-way Carbon + Astra + Fable Model Council) and run a live 3-seat plan review right now without asking me to edit config files:
 
 1. Clone https://github.com/digitalmavericks/FABLExASTRAxCARBON.git into ~/.agents/skills/fablexastraxcarbon (or pull latest if already cloned), and link it into ~/.claude/skills/fablexastraxcarbon and ~/.codex/skills/fablexastraxcarbon when those parent skill directories exist.
 2. Run `python3 ~/.agents/skills/fablexastraxcarbon/scripts/council.py doctor` and report which backend bound to Carbon, Astra, and Fable. (If fewer than 3 seats are bound on this machine, pass `--seats` with the bound seats in step 4 and tell me which optional CLI or API key would unlock the remaining seat.)

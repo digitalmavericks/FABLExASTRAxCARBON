@@ -1,9 +1,9 @@
 ---
 name: fablexastraxcarbon
-description: "Run a 3-way asymmetric AI Model Council across Carbon (Gemini/Antigravity), Astra (OpenAI Codex), and Fable (Anthropic Claude) to harden plans in parallel, gate builds on SHA-256 plan locks, and inspect git diffs with fresh cross-provider sessions. Trigger on model council, 3-seat review, fablexastraxcarbon, or cross-provider plan/diff audit."
+description: "Run a 3-way asymmetric AI Model Council across Carbon (Gemini/Antigravity), Astra (OpenAI Codex), and Fable (Anthropic Claude) to harden plans in parallel, gate builds on SHA-256 plan locks, and inspect git diffs with fresh cross-provider sessions. Trigger on ASTRAGEN+, model council, 3-seat review, fablexastraxcarbon, or cross-provider plan/diff audit."
 ---
 
-# FABLExASTRAxCARBON — 3-Way Asymmetric Model Council
+# FABLExASTRAxCARBON - 3-Way Asymmetric Model Council (ASTRAGEN+)
 
 Single-family self-review shares blind spots. `FABLExASTRAxCARBON` coordinates three distinct model families as an asymmetric engineering council using zero external Python dependencies:
 

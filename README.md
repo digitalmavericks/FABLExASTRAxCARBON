@@ -1,12 +1,13 @@
 # FABLExASTRAxCARBON
 
-Zero-dependency Python 3.10+ CLI and universal agent skill for **3-way asymmetric AI Model Councils** across **Carbon** (Gemini / Antigravity), **Astra** (OpenAI Codex / GPT), and **Fable** (Anthropic Claude).
+Zero-dependency Python 3.10+ CLI and universal agent skill (`ASTRAGEN+`) for **3-way asymmetric AI Model Councils** across **Carbon** (Gemini / Antigravity), **Astra** (OpenAI Codex / GPT), and **Fable** (Anthropic Claude).
 
-> Status: Target sub-minute paste install via [ASTRAGEN.md](ASTRAGEN.md); private 3-seat live dogfood verification in progress (see [examples/COUNCIL_LOG.md](examples/COUNCIL_LOG.md)).
+- **Sub-minute 1-paste agent install**: paste [ASTRAGEN.md](ASTRAGEN.md) (`ASTRAGEN+`) directly into Claude Code, Codex, or Antigravity (`doctor` -> sample `PLAN.md` -> live 3-seat parallel review with zero manual config edits).
+- **Live 3-seat dogfood verified**: see [examples/COUNCIL_LOG.md](examples/COUNCIL_LOG.md) for sanitized timestamps, planted-bug catches across all three model families (`REVISE`), and post-hardening unanimous `APPROVED` receipts.
 
 ## Why 3-Way Asymmetric Review
 
-When the same model plans, codes, and reviews its own diff, correlated blind spots survive into production. Two-provider loops improve recall, but ties and single-critic blind spots still force guesswork.
+When the same model plans, codes, and reviews its own diff, correlated blind spots survive into production. Two-provider loops improve recall, but single-critic blind spots still leave edge cases unchallenged.
 
 `FABLExASTRAxCARBON` separates **Chair/Planner**, **2 Parallel Adversarial Critics** (or all 3 seats simultaneously via `--all-seats`), **Builder**, and **2 Fresh Cross-Provider Diff Inspectors** across three independent model stacks using only the Python 3.10+ standard library (`dependencies = []`).
 
@@ -48,16 +49,16 @@ Each seat is a **model-family role adapter** with explicit backend binding repor
 
 | Council Seat | Precedence 1 (Primary CLI) | Precedence 2 (Alt CLI / REST) | Precedence 3 (Pure-Stdlib REST) |
 |---|---|---|---|
-| `carbon` | `agy` (`--mode plan --sandbox`) | `gemini` (`--sandbox`) | `GEMINI_API_KEY` (`generativelanguage.googleapis.com`) |
-| `astra` | `codex` (`exec -s read-only --ignore-user-config`) | `OPENAI_API_KEY` (`api.openai.com`) | — |
-| `fable` | `claude` (`--safe-mode --tools Read,Glob,Grep`) | `ANTHROPIC_API_KEY` (`api.anthropic.com`) | — |
+| `carbon` | `agy` (`--mode plan --sandbox`) | `gemini` (`--sandbox --approval-mode plan`) | `GEMINI_API_KEY` (`generativelanguage.googleapis.com`) |
+| `astra` | `codex` (`exec -s read-only --ignore-user-config`) | `OPENAI_API_KEY` (`api.openai.com`) | - |
+| `fable` | `claude` (`--safe-mode --tools Read,Glob,Grep`) | `ANTHROPIC_API_KEY` (`api.anthropic.com`) | - |
 
 ## Quickstart
 
-### Option A — One-Paste Agent Bootstrap
-Open [ASTRAGEN.md](ASTRAGEN.md) and paste the single block into Claude Code, Codex, or Antigravity.
+### Option A - `ASTRAGEN+` One-Paste Agent Bootstrap
+Open [ASTRAGEN.md](ASTRAGEN.md) and paste the single `ASTRAGEN+` prompt block into Claude Code, Codex, or Antigravity.
 
-### Option B — Terminal Quickstart
+### Option B - Terminal Quickstart
 
 ```bash
 git clone https://github.com/digitalmavericks/FABLExASTRAxCARBON.git ~/.agents/skills/fablexastraxcarbon
@@ -74,7 +75,7 @@ python3 ~/.agents/skills/fablexastraxcarbon/scripts/council.py review \
   --out /tmp/council_result.json
 ```
 
-Verify plan SHA-256 lock before building, then run fresh cross-provider diff inspection after implementation:
+Verify plan SHA-256 lock and critic quorum before building, then run fresh cross-provider diff inspection after implementation:
 
 ```bash
 python3 ~/.agents/skills/fablexastraxcarbon/scripts/council.py check \
@@ -96,13 +97,13 @@ python3 ~/.agents/skills/fablexastraxcarbon/scripts/status_view.py \
 
 ## CLI Subcommands (`scripts/council.py` / `./fablexastraxcarbon`)
 
-- `doctor [--json] [--require-seats carbon,astra,fable]` — Verify Python `>=3.10`, `git`, optional `gitleaks`, and exact bound backend + binary version for each seat.
-- `roles [--chair carbon|astra|fable|none] [--builder carbon|astra|fable]` — Print asymmetric role map (`chair`, `critics`, `builder`, `inspectors`).
-- `review` (alias `plan-review`) — Lock `PLAN.md` SHA-256, run non-chair critics (or `--all-seats`) concurrently in read-only sandboxes, enforce **Deltas & Failure Modes Only** JSON Schema, and aggregate into `council_result.json`.
-- `check --approval <council_result.json>` — Verify `APPROVED` verdict matches exact `PLAN.md` path and SHA-256.
-- `build --approval <council_result.json> --proof "<cmd>"` — Clean-checkout guard, pre-build git baseline, delegated CLI build with process-group timeout cleanup, and post-build snapshot.
-- `inspect --base <commit>` — Fresh-session (no `--resume`) parallel cross-provider audit of `git diff` plus untracked/deleted/symlink snapshot manifest.
-- `leak-scan [--repo .] [--json]` — Scan working-tree files and full `git log --all -p` commit history (plus `gitleaks` if installed) for API tokens, private keys, secret-vault URIs, hardcoded user home/volume paths, and `.council-denylist` terms.
+- `doctor [--json] [--require-seats carbon,astra,fable]` - Verify Python `>=3.10`, `git`, optional `gitleaks`, and exact bound backend + binary version for each seat.
+- `roles [--chair carbon|astra|fable|none] [--builder carbon|astra|fable|none]` - Print asymmetric role map (`chair`, `critics`, `builder`, `inspectors`).
+- `review` (alias `plan-review`) - Lock `PLAN.md` SHA-256, run non-chair critics (or `--all-seats`) concurrently in read-only sandboxes, enforce **Deltas & Failure Modes Only** JSON Schema, and aggregate into `council_result.json`.
+- `check --approval <council_result.json>` - Verify `APPROVED` verdict covers required non-chair critics and matches exact `PLAN.md` path and SHA-256.
+- `build --approval <council_result.json> --proof "<cmd>"` - Clean-checkout guard, pre-build git baseline, delegated CLI build, independent `--proof` execution, process-group timeout cleanup, and post-build snapshot.
+- `inspect --base <commit>` - Fresh-session (no `--resume`) parallel cross-provider audit of `git diff` + staged index diff + untracked/deleted/symlink snapshot manifest.
+- `leak-scan [--repo .] [--json]` - Stream-scan working-tree files and full `git log --all -m -p --text` commit and merge history (plus `gitleaks` if installed) for API tokens, private keys, secret-vault URIs, hardcoded user home/volume paths, and `.council-denylist` terms.
 
 ## Structured JSON Review Schema
 
