@@ -2566,7 +2566,8 @@ def build_parser() -> argparse.ArgumentParser:
 
 
 def main(argv: list[str] | None = None) -> int:
-    maybe_reexec_python310()
+    if argv is None:
+        maybe_reexec_python310()
     parser = build_parser()
     args = parser.parse_args(argv)
     try:
